@@ -1,12 +1,11 @@
-Létrehoztam a sudoku solver komponenst, ami egy 9x9-es input field-ekből áll.
-
+Létrehoztam a sudoku solver komponenst, ami 9x9-es input field-ekből áll.
 
 ## A sudoku elemeinek mentése:
-Amikor egy érték változik az egyik input fieldben, akkor azt eltárolom Local Storage-ban. Ennek az azonosítója a sor és az oszlop száma, vagyis hogy hol helyezkedik ez az input field (emellett ez az input field azonosítója is).
+Amikor egy érték változik az egyik input fieldben, akkor azt eltárolom Local Storage-ban. Ennek az azonosítója a sor és az oszlop száma, vagyis hogy hol helyezkedik ez az input field a sudokuban (emellett ez az input field azonosítója is).
 
-## A táblába mentés, és betöltés
+## A táblába mentés és betöltés
 A bevitt adatokat egy board változóban mentem el, ami egy 9x9-es mátrix.
-A board változó az oldal megnyitásakor frissül azokkal az értékekkel amik a local storage-ben megtalálhatóak, illetve minden adatváltoztatáskor ez is változik a localstorage értékekkel együtt. A board alap értékei mindig nullák.
+A board változó az oldal megnyitásakor frissül azokkal az értékekkel, amik a local storage-ben megtalálhatóak, illetve minden adatváltoztatáskor ez is változik a localstorage értékekkel együtt. A board alap értékei mindig nullák.
 
 ## Reset gomb:
 Megnyomáskor a localstorage értékeket törli, és frissíti az oldalt, vagyis egy új üres sudoku kerül elénk.
@@ -18,7 +17,7 @@ board.map segítségével egy 9x9-es táblát tudok létrehozni. Amennyiben a m�
 Meghívja a solver függvényt, ami megnézi, hogy megoldható-e a sudoku. Amennyiben megoldható, meghívja a solveSudoku függvényt, amennyiben pedig nem, vissza jelzi, hogy a sudoku nem megoldható.
 
 ## SolveSudoku függvény:
-Bekéri a sudokut, valamint egy számot amit el akar helyezni, egy megadott helyen. Amennyiben elhelyezheti elhelyezi azt, amennyiben nem tovább próbálkozik egy másik számmal. Ha az adott pozícióra az összes számot megpróbálta már, akkor a szám helyére nullát helyettesít be, és az előző értéket próbálja meg megváltoztatni (backtracking)
+Bekéri a sudokut, valamint egy számot, amit el akar helyezni egy megadott helyen. Amennyiben elhelyezheti, elhelyezi azt, amennyiben nem, tovább próbálkozik egy másik számmal. Ha az adott pozícióra az összes számot megpróbálta már, akkor a szám helyére nullát helyettesít be, és az előző értéket próbálja meg megváltoztatni (backtracking). Amennyiben nincs több beírható érték, a függvény leáll.
 
 ## isSafe függvény:
 Megnézi, hogy az adott szám a sudoku szabályai szerint elhelyezhető-e az adott ponton, vagyis:
