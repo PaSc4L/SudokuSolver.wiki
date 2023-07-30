@@ -1,5 +1,7 @@
+## Welcome page:
 Először a welcome page-et készítettem el, ami egy szimpla bemutatkozó része az oldalnak. Ezt Lorem ipsummal és egy képpel töltöttem fel.
 
+## EmailForm:
 A feliratkozásnak egy form-ot készítettem el, ahol ki lehet választani milyen nehézségű szudokut szeretne megkapni emailben.
 
 Az input fieldben beírt adatot a feliratkozom gomb-al küldöm el a backendnek a localhost/8080-ra.
